@@ -65,7 +65,6 @@
     .project dt { font-weight: 750; margin-top: .7rem; }
     .project dd { margin: .1rem 0 0; color: var(--muted); }
     .project-link { margin-top: auto; padding-top: .75rem; font-weight: 750; }
-    .placeholder-note { color: #795b22; background: #fff7e5; border-left: 3px solid #d9a441; padding: .65rem .8rem; font-size: .9rem; }
     .journey-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.2rem; }
     .journey-card h3 { color: var(--accent-dark); }
     .journey-card p { margin-bottom: 0; color: var(--muted); }
@@ -173,10 +172,10 @@
             <dt>What it demonstrates</dt>
             <dd>Op-amp buffer design, understanding source and load resistance, and using SPICE to test whether a circuit preserves a small input signal.</dd>
             <dt>Reflection</dt>
-            <dd>[After testing, explain whether the output met the requirement and what you learned about buffering a high-resistance sensor.]</dd>
+            <dd>The simulated output met the required output needs, showing that the buffer could preserve the sensor signal while reducing the effect of the sensor’s high source resistance on the load. This reinforced the value of a buffer when a signal source should not be significantly loaded by the next stage.</dd>
+            <dt>Next steps</dt>
+            <dd>For a real-world implementation, decide on the component order and select practical component values based on the sensor, expected load range, available supply rails, and the MCP6001’s operating limits. Then verify the design with realistic component models and measurements.</dd>
           </dl>
-          <p class="placeholder-note">Add your actual circuit schematic, simulation results, and Gradescope assignment link when available.</p>
-          <p class="project-link">Gradescope assignment: <em>add your course link</em></p>
         </article>
 
         <article class="project">
@@ -196,14 +195,14 @@
             <dt>What it demonstrates</dt>
             <dd>Designing an amplifier to meet quantitative specifications, working within power-supply and circuit constraints, and validating a design with NGspice.</dd>
             <dt>Reflection</dt>
-            <dd>[After testing, explain whether the output met both specifications and what you learned about amplifying the signal while keeping its average near zero.]</dd>
+            <dd>The simulated output met the required output needs, including the target peak-to-peak amplitude and the low average-voltage requirement. Comparing filter options and op-amp configurations helped show how circuit choices affect both the desired signal amplitude and the rejection of unwanted low-frequency or steady components.</dd>
+            <dt>Next steps</dt>
+            <dd>For a real-world implementation, determine the component order and choose practical resistor and capacitor values to meet the required gain and filtering behavior with real sensor signals. Next, check component tolerances, the available 9 V supply, and the op amp’s input/output limits, then validate the design with hardware measurements.</dd>
           </dl>
-          <p class="placeholder-note">The provided starting schematic is available below. Add your completed NGspice file, simulation evidence, and Gradescope assignment link when available.</p>
           <p class="project-link"><a href="https://learningsuite.byu.edu/plugins/Upload/fileDownload.php?fileId=290cec0b-XI5l-I0ZL-9cP8-PGad093b3957" target="_blank" rel="noopener noreferrer">Download Project 2 starting file →</a></p>
-          <p class="project-link">Gradescope assignment: <em>add your course link</em></p>
         </article>
       </div>
-      <p class="notice">Sharing reminder: remove private information and follow course rules before publishing files, team work, or data. Credit collaborators and identify which work is yours. Include the required AI-assisted grading notice when submitting the projects.</p>
+      <p class="notice">When sharing this portfolio, follow course rules for publishing files and team work, and clearly identify individual contributions.</p>
     </section>
 
     <section id="journey" aria-labelledby="journey-title">
@@ -215,41 +214,23 @@
       <div class="journey-grid">
         <article class="journey-card">
           <h3>What I have learned</h3>
-          <p>Through the work collected here, I am learning to connect engineering methods with evidence, explain how I reached a result, and communicate the limits of my conclusions. One specific lesson from my work is: <strong>[Add a genuine lesson from a lab, project, or analysis.]</strong></p>
+          <p>These projects reinforced that a circuit should be evaluated against measurable requirements, not just whether the schematic looks correct. Simulation helps me check whether the output behaves as intended and compare design choices before building hardware. I also learned that clear node labels and a readable signal path make a circuit easier to inspect and troubleshoot.</p>
         </article>
         <article class="journey-card">
           <h3>What I want to improve</h3>
-          <p>I want to make my technical work easier for another person to review by documenting assumptions, showing key calculations or design decisions, and explaining results in a clear order. The area I most need to improve is: <strong>[Choose one specific skill and explain why.]</strong></p>
+          <p>I want to improve my ability to translate a working simulation into a practical hardware design. That means explaining why I chose a component order, showing how component values were selected, and considering real op-amp limits and component tolerances instead of relying only on idealized simulation behavior.</p>
         </article>
       </div>
       <div class="next-step" id="next-steps">
-        <strong>My next step:</strong> [Write one concrete action you can complete next—for example, check calculations against a second method, improve a labeled diagram, compare results with a design requirement, or revise a report so another student can reproduce the process.]
-      </div>
-    </section>
-
-    <section aria-labelledby="review-title">
-      <div class="section-heading">
-        <div class="kicker">Before submitting</div>
-        <h2 id="review-title">Checkpoint 1 review</h2>
-      </div>
-      <div class="panel">
-        <ul class="checklist">
-          <li>Confirm the introduction and add a specific professional goal if required.</li>
-          <li>Add your completed EC EN 340 projects, simulation evidence, and working Gradescope links.</li>
-          <li>Complete each project's contribution and reflection notes.</li>
-          <li>Replace the Design Journey prompts with your own reflection.</li>
-          <li>State one realistic, actionable next step.</li>
-          <li>Test every link and check the page on mobile before submitting.</li>
-        </ul>
-        <p class="notice">AI-assisted grading notice: AI tools may assist the instructor or teaching team in evaluating this assignment. Any AI assistance is only one input; human review and responsibility for the final grade remain with the instructor or teaching team.</p>
+        <strong>My next step:</strong> For each circuit, document the component order and calculate practical resistor and capacitor values, then check the design against the required output specifications and the op amp’s supply, input, and output limits. Where possible, validate the revised design with realistic models and hardware measurements.
       </div>
     </section>
   </main>
 
   <footer>
     <div class="footer-inner">
-      <p><strong>Owen Preece</strong> · EC EN 340 Working Portfolio</p>
-      <p>Checkpoint 1 · Draft collection</p>
+      <p><strong>Owen Preece</strong> · EC EN 340 Portfolio</p>
+      <p>Electronic Circuit Design</p>
     </div>
   </footer>
 </body>
