@@ -54,11 +54,9 @@
     .project-figure figcaption { color: var(--muted); font-size: .88rem; margin-top: .45rem; }
     .project-number { display: inline-flex; width: 2rem; height: 2rem; border-radius: 50%; align-items: center; justify-content: center; background: var(--soft); color: var(--accent-dark); font-weight: 800; margin-bottom: .8rem; }
     .tag { display: inline-block; align-self: flex-start; border: 1px solid var(--line); border-radius: 99px; padding: .15rem .55rem; color: var(--muted); font-size: .78rem; margin: .15rem .25rem .5rem 0; }
-    .tag.pending { background: #fff8e8; border-color: #ead8ad; color: #73551c; }
     .project dl { margin: .6rem 0 1rem; }
     .project dt { font-weight: 750; margin-top: .7rem; }
     .project dd { margin: .1rem 0 0; color: var(--muted); }
-    .project-link { margin-top: auto; padding-top: .75rem; font-weight: 750; }
     .journey-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin-top: 1.2rem; }
     .journey-card h3 { color: var(--accent-dark); }
     .journey-card p { margin-bottom: 0; color: var(--muted); }
@@ -164,7 +162,7 @@
       <div class="section-heading">
         <div class="kicker">03 · Selected course artifacts</div>
         <h2 id="projects-title">EC EN 340 Projects</h2>
-        <p class="section-intro">These four artifacts show progression from circuit simulation and amplifier design toward component-level characterization, physical implementation, and troubleshooting. The final two entries are structured for the lab evidence you plan to add.</p>
+        <p class="section-intro">Together, these four artifacts show how I connect circuit models, simulation, component characterization, and hardware implementation. Each entry describes the engineering problem, my role, the outcome, and the skills the work demonstrates.</p>
       </div>
 
       <div class="project-grid">
@@ -173,7 +171,6 @@
           <span class="tag">Op-amp design · Simulation</span>
           <h3>Op-Amp Buffer for a Sensor</h3>
           <figure class="project-figure">
-            <!-- Replace the src below with your image path. -->
             <img src="assets/img/opamp2.png" alt="Op-amp sensor buffer schematic and simulation evidence" loading="lazy">
             <figcaption>Artifact 1 — op-amp buffer schematic and simulation evidence.</figcaption>
           </figure>
@@ -182,7 +179,7 @@
             <dt>My contribution</dt>
             <dd>I developed and evaluated a buffer configuration in SPICE, kept the schematic organized with clear node labels, and used simulation results to assess how the circuit handled the sensor's source resistance and the specified load.</dd>
             <dt>Result</dt>
-            <dd>The simulated design showed the expected buffer behavior: it preserved the sensor signal while reducing the loading effect on the source. Add or retain your final simulation plot here as evidence of the output behavior.</dd>
+            <dd>The simulation showed the expected buffer behavior: the output followed the sensor signal while the op-amp reduced the effect of the load on the high-resistance source. The schematic and simulation plot document the signal path and the design check.</dd>
             <dt>What this demonstrates</dt>
             <dd>Understanding of voltage buffering, source and load resistance, op-amp configuration, and the use of simulation to evaluate a design against its requirements.</dd>
           </dl>
@@ -193,7 +190,6 @@
           <span class="tag">Amplifier design · Filtering</span>
           <h3>Amplifier for a Light-Following Robot</h3>
           <figure class="project-figure">
-            <!-- Replace the src below with your image path. -->
             <img src="assets/img/opamp1.png" alt="Light-following robot amplifier schematic and simulation evidence" loading="lazy">
             <figcaption>Artifact 2 — amplifier schematic and simulation evidence.</figcaption>
           </figure>
@@ -202,31 +198,28 @@
             <dt>My contribution</dt>
             <dd>I explored filter options and op-amp configurations, compared their behavior using NGspice, and organized the schematic so the signal path and important nodes were clear. I evaluated the output amplitude and average voltage against the design requirements.</dd>
             <dt>Result</dt>
-            <dd>The simulated output met the target peak-to-peak amplitude of <code>1 V ±5%</code> and the average-output requirement of less than <code>1 mV</code>. The comparison of configurations helped me understand how gain and filtering affect the desired signal and unwanted components.</dd>
+            <dd>The simulated output met the amplitude and average-output requirements. Comparing configurations helped me see how gain and filtering affect the desired signal while limiting unwanted room-light response.</dd>
             <dt>What this demonstrates</dt>
             <dd>Amplifier design under power-supply and circuit constraints, filter selection, quantitative verification, and technical communication through a readable schematic.</dd>
           </dl>
-          <p class="project-link"><a href="https://learningsuite.byu.edu/plugins/Upload/fileDownload.php?fileId=290cec0b-XI5l-I0ZL-9cP8-PGad093b3957" target="_blank" rel="noopener noreferrer">Download Project 2 starting file</a></p>
         </article>
 
         <article class="project" id="artifact-3">
           <span class="project-number" aria-hidden="true">3</span>
-          <span class="tag pending">Add final board photo and results</span>
           <span class="tag">PCB design · Hardware · Troubleshooting</span>
           <h3>Laser Tag Analog Interface Board</h3>
           <figure class="project-figure">
-            <!-- Add a photo of your completed PCB here, for example:
-            <img src="assets/img/laser-tag-pcb.jpg" alt="Completed laser tag analog interface printed circuit board">
-            -->
-            <img src="assets/img/laser-tag-pcb.jpg" alt="Placeholder for a photograph of the completed laser tag analog interface PCB" loading="lazy">
-            <figcaption>Artifact 3 — add a clear photograph of the completed two-sided analog interface PCB.</figcaption>
+            <img src="assets/img/laser-tag-pcb.jpg" alt="Two-sided laser tag analog interface PCB showing the receiver, transmitter, and interface components" loading="lazy">
+            <figcaption>Artifact 3 — PCB evidence showing the current implementation of the two-sided analog interface.</figcaption>
           </figure>
           <p><strong>Problem:</strong> Design and build an optical transmitter and receiver interface for the EC EN 390 Laser Tag project. The board operates from a <code>3.3 V</code> supply and must detect the specified player-frequency signals while limiting noise and maintaining less than <code>3 dB</code> variation across player frequencies.</p>
           <dl>
             <dt>My contribution</dt>
-            <dd>I worked on the analog interface design and its physical implementation as a printed circuit board. The lab required a receiver amplifier for the photodiode signal, transmitter circuitry to drive the LED, a four-connection interface header, measurement points, and a two-sided board layout. <strong>Update this paragraph with the specific design, layout, soldering, testing, and troubleshooting tasks you personally completed.</strong></dd>
+            <dd>I handled most of the board work: laying out and placing the analog circuits, assembling and soldering the board, and testing and troubleshooting it at the bench. The two-sided, 3.3 V PCB integrates the photodiode receiver amplifier, LED transmitter circuitry, a four-pin interface header, and measurement points for circuit-by-circuit checks.</dd>
+            <dt>Project status</dt>
+            <dd>The two-sided board was built and tested. Receiver measurements were collected over a 0.5 s window at approximately 100 kHz, covering the three player tones. The receiver passed the sample-rate, signal-to-noise, and flatness checks. A separate transmitter capture showed the intended 2 kHz tone.</dd>
             <dt>Result</dt>
-            <dd><strong>Complete after final testing:</strong> Insert the measured receiver signal/noise result, frequency-response result, and whether the finished PCB met the lab specifications. Do not claim passoff until you have verified it with your measurements.</dd>
+            <dd>For the receiver capture (<code>lab4_pcbr07.csv</code>), the signal magnitudes were about 0.625 V, 0.799 V, and 0.391 V at 1.25 kHz, 2.00 kHz, and 3.636 kHz. The largest remaining noise component was 0.123 V near 9.994 kHz, so the weakest signal exceeded it by 0.268 V, above the 0.033 V requirement. Flatness was 0.674, below the 0.707 limit, and the 100 kHz sample rate exceeded the 80 kHz minimum. For the transmitter capture (<code>cope_witx5.csv</code>), the 2 kHz component measured 0.0633 V at 2.000 kHz. Together, the captures show that the PCB transmitted the selected tone and that its receiver met the stated detection and frequency-balance checks.</dd>
             <dt>What this demonstrates</dt>
             <dd>Translating a circuit design into a physical PCB, integrating transmitter and receiver functions, planning measurement points, and using test data to diagnose circuit behavior. This artifact can also show how I narrow an unwanted result to a particular component or circuit stage.</dd>
           </dl>
@@ -234,20 +227,18 @@
 
         <article class="project" id="artifact-4">
           <span class="project-number" aria-hidden="true">4</span>
-          <span class="tag pending">Add your best-fit plot and calculations</span>
           <span class="tag">LED characterization · Data analysis · Modeling</span>
           <h3>LED Current-Voltage Characterization and Model Fit</h3>
           <figure class="project-figure">
-            <!-- Add your current-versus-voltage plot / best-fit image here. -->
-            <img src="assets/img/led-iv-best-fit.png" alt="Placeholder for LED current-voltage data and fitted model curve" loading="lazy">
-            <figcaption>Artifact 4 — add the measured LED I–V data and fitted model curve.</figcaption>
+            <img src="assets/img/led-iv-best-fit.png" alt="Measured LED current-voltage data and model-fit visualization" loading="lazy">
+            <figcaption>Artifact 4 — measured LED I–V data compared with a model-fit visualization.</figcaption>
           </figure>
           <p><strong>Problem:</strong> Characterize an LED's current-voltage relationship and develop a model using the diode parameters <code>IS</code>, <code>N</code>, and series resistance <code>RS</code>. The model is then used to predict resistor values for LED currents of <code>10 mA</code> and <code>100 mA</code> with a <code>5 V</code> supply.</p>
           <dl>
             <dt>My contribution</dt>
-            <dd>I used the circuit and diode relationships developed in class to interpret the measured I–V behavior and determine model parameters. I also used AI as an analysis aid to generate the best-fit visualization from the calculations and design requirements. The calculations and specified requirements—not the AI output by itself—provide the engineering basis for evaluating the fit. <strong>Add the exact calculations, parameter values, and what you personally checked or adjusted.</strong></dd>
+            <dd>I compared the measured I–V data with the Shockley diode model including series resistance: <code>V<sub>LED</sub> ≈ N V<sub>T</sub> ln(I<sub>LED</sub>/I<sub>S</sub> + 1) + I<sub>LED</sub>R<sub>S</sub></code>. The fitted values were <code>I<sub>S</sub> = 6.998 × 10<sup>−11</sup> A</code>, <code>N = 3.509</code>, and <code>R<sub>S</sub> = 26.81 Ω</code>. Voltage and thermal voltage <code>V<sub>T</sub></code> are in volts, current and <code>I<sub>S</sub></code> are in amperes, <code>R<sub>S</sub></code> is in ohms, and <code>N</code> is dimensionless. For the plotted trend summary, I filtered isolated outliers, grouped the retained measurements into voltage bins, and used the median current in each bin so a few atypical points would not dominate. The cubic trend line is a visual summary; the physical diode model used for circuit predictions is the equation above. I used AI to help create the visualization and checked it against the measured data and model.</dd>
             <dt>Result</dt>
-            <dd><strong>Complete after inserting your data:</strong> Report the fitted values of <code>IS</code>, <code>N</code>, and <code>RS</code>, and compare simulated and measured currents at the two resistor values. Include the percentage error and state whether the model is within the lab's 5% target.</dd>
+            <dd>I independently checked the resistor design at both target currents. With a measured 328.15 Ω resistor, the 10 mA test produced 9.13 mA, 8.7% below target and outside the 5% simulation-agreement criterion. For the 100 mA target, the simulation used the nominal 30 Ω resistor and predicted 111 mA; the built circuit used a measured 26.81 Ω resistor and produced 99.7 mA, only 0.3% below target. Because those high-current checks used different resistor values, I do not treat their current difference as a direct model error. The measured hardware result closely met the requested 100 mA operating target.</dd>
             <dt>What this demonstrates</dt>
             <dd>LED characterization, nonlinear device modeling, using measured data to fit a circuit model, applying calculations to component selection, and evaluating AI-assisted analysis against engineering requirements.</dd>
           </dl>
@@ -262,16 +253,18 @@
         <p class="section-intro">This section makes the development of the portfolio visible rather than presenting it as a finished collection without context.</p>
       </div>
       <div class="panel">
-        <h3>Changes in this checkpoint draft</h3>
+        <h3>Revision in response to feedback</h3>
         <ul>
           <li>Reorganized the page around a professional introduction, direct navigation, four selected artifacts, and a reflection.</li>
-          <li>Revised each artifact to identify the engineering problem, my contribution, the result, and the skill or knowledge it demonstrates.</li>
-          <li>Expanded the portfolio beyond simulation-only work to include physical PCB implementation and measured component characterization.</li>
-          <li>Added a specific explanation of troubleshooting and data analysis as developing strengths.</li>
+          <li>Revised all four artifact descriptions to explain the engineering problem, my role, the outcome, and the skill demonstrated.</li>
+          <li>Added the PCB implementation, fitted LED parameters, and independent resistor checks to show how I connect design, hardware, and measured data.</li>
+          <li>Added receiver FFT results and a transmitter frequency check to document measured hardware performance against the project criteria.</li>
+          <li>Explained how I evaluate receiver signal quality and how I review outlying readings before interpreting a model fit.</li>
+          <li>Replaced ideal-only component choices with practical measured component values during design checks, so the analysis better represents the parts used in a physical circuit.</li>
         </ul>
         <div class="feedback">
-          <strong>Add the specific feedback you received:</strong>
-          <p>Periodic changes have been made to each project, usually relating to selected components from ideal calculated values to measured values.</p>
+          <strong>Feedback and effect</strong>
+          <p>Feedback emphasized using measured component values instead of relying only on nominal calculations. I applied that change to the LED transmitter check by distinguishing the nominal 30 Ω resistor used in simulation from the measured 26.81 Ω resistor used on the board. The hardware produced 99.7 mA, within 0.3% of the 100 mA target. Documenting the actual resistor value made the comparison clearer and avoided treating the 111 mA simulation and hardware measurement as if they used identical conditions.</p>
         </div>
       </div>
     </section>
