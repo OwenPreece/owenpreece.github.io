@@ -92,7 +92,8 @@
           <li><a href="#contents">Contents</a></li>
           <li><a href="#projects">Artifacts</a></li>
           <li><a href="#journey">Design Journey</a></li>
-          <li><a href="#aim">BYU Aim</a></li>
+          <li><a href="#aim">BYU Aims</a></li>
+          <li><a href="#ai-use">AI Use</a></li>
         </ul>
       </nav>
     </div>
@@ -102,7 +103,7 @@
     <div class="hero-inner">
       <div class="eyebrow">EC EN 340 · Electronic Circuit Design</div>
       <h1>Owen Preece</h1>
-      <p><strong>Electrical and computer engineering student developing practical circuit-design, analysis, and troubleshooting skills.</strong> This portfolio presents selected EC EN 340 work and explains the engineering problems, my contributions, the outcomes, and the skills demonstrated by each artifact.</p>
+      <p><strong>Electrical and computer engineering student focused on analog circuit design, PCB implementation, and hardware testing.</strong> My work combines SPICE analysis, component modeling, and bench measurements to turn circuit requirements into designs that can be tested and improved.</p>
       <div class="hero-actions">
         <a class="button" href="#projects">View selected artifacts</a>
         <a class="button secondary" href="#journey">Read my design journey</a>
@@ -150,7 +151,8 @@
           <li><a href="#artifact-3">3. Laser Tag Analog Interface PCB</a></li>
           <li><a href="#artifact-4">4. LED Characterization and Model Fit</a></li>
           <li><a href="#journey">Design Journey</a></li>
-          <li><a href="#aim">BYU Aim Connection</a></li>
+          <li><a href="#aim">BYU Aims</a></li>
+          <li><a href="#ai-use">AI Use</a></li>
         </ul>
       </div>
     </section>
@@ -177,6 +179,8 @@
             <dd>I developed and evaluated a buffer configuration in SPICE, kept the schematic organized with clear node labels, and used simulation results to assess how the circuit handled the sensor's source resistance and the specified load.</dd>
             <dt>Result</dt>
             <dd>The simulation showed the expected buffer behavior: the output followed the sensor signal while the op-amp reduced the effect of the load on the high-resistance source. The schematic and simulation plot document the signal path and the design check.</dd>
+            <dt>What I learned</dt>
+            <dd>A buffer is useful when a sensor has high source resistance and the load changes. Checking the design across the specified load range taught me to evaluate source loading and output drive, not just ideal voltage gain.</dd>
             <dt>What this demonstrates</dt>
             <dd>Understanding of voltage buffering, source and load resistance, op-amp configuration, and the use of simulation to evaluate a design against its requirements.</dd>
           </dl>
@@ -195,7 +199,9 @@
             <dt>My contribution</dt>
             <dd>I explored filter options and op-amp configurations, compared their behavior using NGspice, and organized the schematic so the signal path and important nodes were clear. I evaluated the output amplitude and average voltage against the design requirements.</dd>
             <dt>Result</dt>
-            <dd>The simulated output met the amplitude and average-output requirements. Comparing configurations helped me see how gain and filtering affect the desired signal while limiting unwanted room-light response.</dd>
+            <dd>The simulated output met the target of <code>1 V ±5%</code> peak-to-peak amplitude and an average output below <code>1 mV</code>. Comparing configurations showed how gain and filtering can strengthen the flashlight signal while reducing unwanted room-light response.</dd>
+            <dt>What I learned</dt>
+            <dd>Gain alone does not solve the sensing problem: the circuit also needs to reject the ambient-light component. Comparing filter and amplifier configurations helped me treat signal amplitude and unwanted low-frequency response as connected design requirements.</dd>
             <dt>What this demonstrates</dt>
             <dd>Amplifier design under power-supply and circuit constraints, filter selection, quantitative verification, and technical communication through a readable schematic.</dd>
           </dl>
@@ -217,6 +223,8 @@
             <dd>The two-sided board was built and tested. Receiver measurements were collected over a 0.5 s window at approximately 100 kHz, covering the three player tones. The receiver passed the sample-rate, signal-to-noise, and flatness checks. A separate transmitter capture showed the intended 2 kHz tone.</dd>
             <dt>Result</dt>
             <dd>For the receiver capture (<code>lab4_pcbr07.csv</code>), the signal magnitudes were about 0.625 V, 0.799 V, and 0.391 V at 1.25 kHz, 2.00 kHz, and 3.636 kHz. The largest remaining noise component was 0.123 V near 9.994 kHz, so the weakest signal exceeded it by 0.268 V, above the 0.033 V requirement. Flatness was 0.674, below the 0.707 limit, and the 100 kHz sample rate exceeded the 80 kHz minimum. For the transmitter capture (<code>cope_witx5.csv</code>), the 2 kHz component measured 0.0633 V at 2.000 kHz. Together, the captures show that the PCB transmitted the selected tone and that its receiver met the stated detection and frequency-balance checks.</dd>
+            <dt>What I learned</dt>
+            <dd>Receiver performance depends on more than detecting a strong tone: sample rate, the weakest player signal relative to noise, and balance across frequencies all matter. FFT results let me check these requirements quantitatively and use the board’s test points to separate transmitter, receiver, and noise problems.</dd>
             <dt>What this demonstrates</dt>
             <dd>Translating a circuit design into a physical PCB, integrating transmitter and receiver functions, planning measurement points, and using test data to diagnose circuit behavior. This artifact can also show how I narrow an unwanted result to a particular component or circuit stage.</dd>
           </dl>
@@ -233,13 +241,15 @@
           <p><strong>Problem:</strong> Characterize an LED's current-voltage relationship and develop a model using the diode parameters <code>IS</code>, <code>N</code>, and series resistance <code>RS</code>. The model is then used to predict resistor values for LED currents of <code>10 mA</code> and <code>100 mA</code> with a <code>5 V</code> supply.</p>
           <dl>
             <dt>My contribution</dt>
-            <dd>I compared the measured I–V data with the Shockley diode model including series resistance: <code>V<sub>LED</sub> ≈ N V<sub>T</sub> ln(I<sub>LED</sub>/I<sub>S</sub> + 1) + I<sub>LED</sub>R<sub>S</sub></code>. The fitted values were <code>I<sub>S</sub> = 6.998 × 10<sup>−11</sup> A</code>, <code>N = 3.509</code>, and <code>R<sub>S</sub> = 26.81 Ω</code>. Voltage and thermal voltage <code>V<sub>T</sub></code> are in volts, current and <code>I<sub>S</sub></code> are in amperes, <code>R<sub>S</sub></code> is in ohms, and <code>N</code> is dimensionless. For the plotted trend summary, I filtered isolated outliers, grouped the retained measurements into voltage bins, and used the median current in each bin so a few atypical points would not dominate. The cubic trend line is a visual summary; the physical diode model used for circuit predictions is the equation above. I used AI to help create the visualization and checked it against the measured data and model.</dd>
+            <dd>I compared the measured I–V data with the Shockley diode model including series resistance: <code>V<sub>LED</sub> ≈ N V<sub>T</sub> ln(I<sub>LED</sub>/I<sub>S</sub> + 1) + I<sub>LED</sub>R<sub>S</sub></code>. The fitted values were <code>I<sub>S</sub> = 6.998 × 10<sup>−11</sup> A</code>, <code>N = 3.509</code>, and <code>R<sub>S</sub> = 26.81 Ω</code>. Voltage and thermal voltage <code>V<sub>T</sub></code> are in volts, current and <code>I<sub>S</sub></code> are in amperes, <code>R<sub>S</sub></code> is in ohms, and <code>N</code> is dimensionless. For the plotted trend summary, I filtered isolated outliers, grouped the retained measurements into voltage bins, and used the median current in each bin so a few atypical points would not dominate. The cubic trend line is a visual summary; the physical diode model used for circuit predictions is the equation above.</dd>
             <dt>Result</dt>
             <dd>I independently checked the resistor design at both target currents. With a measured 328.15 Ω resistor, the 10 mA test produced 9.13 mA, 8.7% below target and outside the 5% simulation-agreement criterion. For the 100 mA target, the simulation used the nominal 30 Ω resistor and predicted 111 mA; the built circuit used a measured 26.81 Ω resistor and produced 99.7 mA, only 0.3% below target. Because those high-current checks used different resistor values, I do not treat their current difference as a direct model error. The measured hardware result closely met the requested 100 mA operating target.</dd>
             <dt>Design iteration</dt>
             <dd>I used the measured 26.81 Ω board resistor to assess the 100 mA test instead of assuming the nominal 30 Ω value. The hardware produced 99.7 mA, within 0.3% of the target. Recording the actual component value clarified why the 111 mA simulation, which used 30 Ω, is not a direct comparison to the hardware measurement.</dd>
+            <dt>What I learned</dt>
+            <dd>The measured data, a visual trend fit, and the physical diode model answer different questions. I learned to keep those roles distinct and to compare simulation with hardware only when component values and test conditions match.</dd>
             <dt>What this demonstrates</dt>
-            <dd>LED characterization, nonlinear device modeling, using measured data to fit a circuit model, applying calculations to component selection, and evaluating AI-assisted analysis against engineering requirements.</dd>
+            <dd>LED characterization, nonlinear device modeling, using measured data to fit a circuit model, applying calculations to component selection, and evaluating model predictions against hardware.</dd>
           </dl>
         </article>
       </div>
@@ -254,30 +264,49 @@
       <div class="journey-grid">
         <article class="journey-card">
           <h3>What I can do now</h3>
-          <p>At the beginning of the semester, I did not have the same ability to troubleshoot circuit-design problems systematically. I can now identify fundamental circuit issues, use measurements and data to understand why a circuit is producing an undesired result, and narrow the likely cause to specific components or stages on the board. Rather than treating an unexpected output as one general problem, I can use evidence to investigate where the problem is occurring.</p>
+          <p>At the beginning of the semester, I was less systematic about connecting circuit theory to hardware behavior. I can now build and simulate amplifier designs, evaluate a PCB by stage, and use measurements to locate likely causes of unexpected results. The sensor buffer and robot amplifier developed my analysis skills; the laser-tag board required me to use FFT measurements to check actual signal strength, noise, and frequency balance.</p>
         </article>
         <article class="journey-card">
           <h3>How my approach has developed</h3>
-          <p>I have become more comfortable connecting calculations, circuit models, simulation, and physical measurements. I am learning to compare what a design should do with what the actual circuit does, then use that difference to guide troubleshooting. The variety of projects has helped me see that circuit design involves more than producing a working schematic: it also requires selecting components, testing assumptions, interpreting data, and communicating results.</p>
+          <p>The LED project extended that process from circuit design to device modeling and validation. I fitted a diode model, checked two current targets independently, and distinguished a simulation using a nominal resistor from a hardware test using the measured resistor. I now approach a design by stating its requirements, predicting its behavior, measuring the result, and explaining discrepancies before drawing a conclusion.</p>
         </article>
       </div>
       <div class="next-step">
-        <strong>Next step:</strong> Continue improving the connection between predicted and measured circuit behavior. For each hardware project, document the relevant measurements, identify discrepancies, and explain how the evidence led to a specific design or component-level adjustment.
+        <strong>Continuing development:</strong> I plan to deepen my experience with analog hardware design and test, especially measurement uncertainty, model validation, and debugging mixed-signal systems.
       </div>
     </section>
 
     <section id="aim" aria-labelledby="aim-title">
       <div class="section-heading">
         <div class="kicker">05 · BYU learning connection</div>
-        <h2 id="aim-title">Intellectually Enlarging</h2>
-        <p class="section-intro">Connecting practical engineering work with a BYU Aim.</p>
+        <h2 id="aim-title">BYU Aims in Practice</h2>
+        <p class="section-intro">Specific examples of how my circuit work connects to intellectual growth and character.</p>
+      </div>
+      <div class="journey-grid">
+        <article class="journey-card">
+          <h3>Intellectually Enlarging</h3>
+          <p>The buffer and robot-amplifier projects required me to apply op-amp and filter models to design constraints. The PCB FFT results and LED model fit extended that learning into hardware measurement and nonlinear device behavior. Together, these artifacts show growth from analyzing a circuit in SPICE to evaluating whether a physical design meets its requirements. This connects to BYU’s aim of developing real competence in a field of concentration.</p>
+        </article>
+        <article class="journey-card">
+          <h3>Character Building</h3>
+          <p>In the LED test, the simulated 100 mA case used a nominal 30 Ω resistor, while the board used a measured 26.81 Ω resistor. I reported that difference and the measured 99.7 mA result instead of presenting the two conditions as a direct model comparison. That choice reflects integrity and honest reporting when communicating laboratory results.</p>
+        </article>
+      </div>
+      <p><a href="https://policy.byu.edu/view/aims-of-a-byu-education" target="_blank" rel="noopener noreferrer">Read the Aims of a BYU Education</a></p>
+    </section>
+
+
+    <section id="ai-use" aria-labelledby="ai-use-title">
+      <div class="section-heading">
+        <div class="kicker">06 · Tools and verification</div>
+        <h2 id="ai-use-title">AI Use</h2>
+        <p class="section-intro">How I used AI while preparing this portfolio and how I checked the resulting work.</p>
       </div>
       <div class="panel">
-        <p>The variety of projects in EC EN 340 has been intellectually enlarging because each project requires me to approach electronic systems from a different perspective. I have worked with amplifier design, filtering, circuit simulation, PCB layout, LED characterization, and hardware troubleshooting. Seeing these topics in different contexts has expanded my understanding beyond memorizing individual circuit principles.</p>
-        <p>Building and testing circuits has also helped me understand engineering fundamentals in a more practical way. Concepts such as current, voltage, resistance, gain, filtering, and device models become more meaningful when I use them to make design decisions and then compare those decisions with actual measurements. This experience reflects the BYU Aim of becoming intellectually enlarged: I am learning to connect theory with real engineering problems, ask better questions about unexpected results, and use evidence to improve a design.</p>
-        <p><a href="https://aims.byu.edu/" target="_blank" rel="noopener noreferrer">BYU Aims</a></p>
+        <p>I used ChatGPT to help organize the portfolio, refine artifact descriptions, and improve the page structure and presentation. I read through all of the text and added the images manually as my final review. I remain responsible for the accuracy and understanding of the final portfolio.</p>
       </div>
     </section>
+
   </main>
 
   <footer>
